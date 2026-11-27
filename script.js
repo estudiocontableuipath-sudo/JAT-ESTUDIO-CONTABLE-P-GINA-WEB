@@ -15,7 +15,7 @@ const faqs = [
   ["¿Ofrecen asesoramiento para nuevos negocios?", "Sí, acompañamos en cada etapa del desarrollo del negocio, brindando asesoramiento para una correcta organización, cumplimiento normativo y planificación del crecimiento."],
   ["¿Cómo se adaptan a cada cliente?", "Trabajamos de manera personalizada, según la actividad y necesidades de cada cliente."],
   ["¿Cuál es el valor agregado del servicio?", "Integramos asesoramiento contable con herramientas digitales para optimizar procesos y mejorar la gestión."],
-  ["¿Cuáles son las modalidades de atención?", "Atención presencial en San Martín, Mendoza, y consultas virtuales para todo el país."]
+  ["¿Cuáles son las modalidades de atención?", "Atendemos de forma virtual en todo el país. En San Martín, Mendoza, coordinamos encuentros presenciales con cita previa y visitas a empresas de la zona."]
 ];
 
 const chatOptions = [
@@ -290,9 +290,9 @@ document.addEventListener("DOMContentLoaded", () => {
       negocios: "El asesoramiento para negocios y emprendedores ayuda a ordenar la estructura administrativa e impositiva, identificar riesgos y definir un plan de trabajo con información clara para crecer sobre bases firmes.",
       digitales: "Las Soluciones Digitales a Medida incluyen tableros de control, seguimiento de flujo de fondos, recordatorios de vencimientos y cobranzas, chatbot de WhatsApp y soluciones adaptadas a cada necesidad.",
       web: "El servicio de Desarrollo de Páginas Web crea sitios y landing pages con integración a WhatsApp, enfoque comercial y una imagen digital profesional para facilitar nuevas consultas.",
-      modalidad: "La atención puede ser presencial en San Martín, Mendoza, o mediante consultas virtuales para todo el país. El trabajo comienza con un análisis personalizado de la situación y un plan de trabajo.",
+      modalidad: "JAT es un estudio digital con atención virtual en todo el país. En San Martín, Mendoza, coordinamos encuentros presenciales con cita previa y visitas a empresas de la zona.",
       nosotros: "JAT es un estudio especializado en contabilidad, asesoramiento fiscal y automatización de procesos administrativos para emprendedores, profesionales y pymes. Fue fundado por el Contador y Lic. en Administración Emiliano Talquenca.",
-      ubicacion: "La oficina se encuentra en Pasco 29, San Martín, Mendoza. También se brindan consultas virtuales para todo el país.",
+      ubicacion: "JAT tiene base en San Martín, Mendoza, y atiende de forma virtual en todo el país. Los encuentros presenciales se coordinan con cita previa; también realizamos visitas a empresas de la zona.",
       presupuesto: "Perfecto. Te llevo al formulario para que puedas indicar el servicio que necesitás y solicitar un presupuesto personalizado."
     };
     if (value === "contacto") {
