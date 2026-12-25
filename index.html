@@ -13,6 +13,16 @@
   <link rel="stylesheet" href="styles.css?v=20260926-1">
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <script src="script.js?v=20261127" defer></script>
+  <style>
+    .free-resources{padding:88px 0;background:var(--black);color:#fff;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark)}
+    .free-resources-inner{display:flex;align-items:center;justify-content:space-between;gap:48px}
+    .free-resources-inner>div{max-width:760px}
+    .free-resources h2{margin:22px 0 26px;font:500 clamp(42px,5vw,68px)/1.05 var(--sans);letter-spacing:-.045em}
+    .free-resources-inner>div>p:last-child{margin:0;color:rgba(255,255,255,.66);font-size:17px;line-height:1.8}
+    .free-resources .button{flex-shrink:0}
+    @media(max-width:1050px){.desktop-nav{gap:22px}.free-resources-inner{align-items:flex-start;flex-direction:column;gap:30px}}
+    @media(max-width:600px){.free-resources{padding:64px 0}.free-resources .button{width:100%;justify-content:center}.free-resources-inner>div>p:last-child{font-size:16px}}
+  </style>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -24,6 +34,7 @@
       <a href="#inicio">Inicio</a>
       <a href="#servicios">Servicios</a>
       <a href="#nosotros">Nosotros</a>
+      <a href="#recursos-gratuitos">Recursos gratuitos</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="header-cta" href="#contacto">Contactar <i data-lucide="arrow-up-right"></i></a>
@@ -34,6 +45,7 @@
       <a href="#inicio">Inicio</a>
       <a href="#servicios">Servicios</a>
       <a href="#nosotros">Nosotros</a>
+      <a href="#recursos-gratuitos">Recursos gratuitos</a>
       <a href="#faq">Preguntas frecuentes</a>
       <a href="#contacto">Contacto</a>
     </div>
@@ -173,6 +185,17 @@
       <div class="wrap values">
         <p class="eyebrow"><span></span> Nuestros valores</p>
         <div class="value-row"><span>Excelencia profesional</span><span>Enfoque en resultados</span><span>Innovación constante</span><span>Relaciones duraderas</span></div>
+      </div>
+    </section>
+
+    <section class="free-resources" id="recursos-gratuitos" aria-labelledby="recursos-title">
+      <div class="wrap free-resources-inner">
+        <div>
+          <p class="eyebrow light"><span></span> Herramientas para tu negocio</p>
+          <h2 id="recursos-title">Recursos <em>gratuitos.</em></h2>
+          <p>Simulá un plan de pago de ARCA, analizá la rentabilidad y calculá tus precios con herramientas simples para tu negocio.</p>
+        </div>
+        <a class="button primary" href="https://recursosgratuitos.jatestudio.com/">Usar los recursos gratuitos <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
       </div>
     </section>
 

@@ -1,0 +1,22 @@
+/* Informes vectoriales: texto seleccionable, filas completas y encabezados repetidos. */
+window.buildJatPDF=function(reportId){
+ const report=document.getElementById(reportId), kind=reportId==='arcaReport'?'arca':reportId==='profitReport'?'profit':'price';
+ const result=report?.querySelector('#'+({arca:'resultContent',profit:'profitResult',price:'priceResult'}[kind]));
+ if(!report||report.classList.contains('stale')||!result||result.classList.contains('hidden'))throw new Error('Primero calculá o actualizá el resultado.');
+ const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}), W=182;let y=0;
+ const clean=s=>String(s||'').replace(/\u00a0/g,' ').replace(/[↗→]/g,'').trim();
+ const header=()=>{pdf.setFillColor(255,255,255);pdf.rect(0,0,210,297,'F');if(window.JAT_PDF_LOGO)pdf.addImage(window.JAT_PDF_LOGO,'PNG',14,8,64,32);pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(100,105,96);pdf.text('RECURSOS GRATUITOS',196,18,{align:'right'});pdf.text(new Date().toLocaleDateString('es-AR'),196,24,{align:'right'});pdf.setDrawColor(200,170,99);pdf.line(14,43,196,43);y=52;};
+ const room=h=>{if(y+h>274){pdf.addPage();header();}};
+ const text=(s,size=10,bold=false)=>{pdf.setFont('helvetica',bold?'bold':'normal');pdf.setFontSize(size);const lines=pdf.splitTextToSize(clean(s),W);room(lines.length*5+5);pdf.setTextColor(35,42,33);pdf.text(lines,14,y);y+=lines.length*5+5;};
+ header();text({arca:'Tu plan de pago, paso a paso',profit:'Cómo le fue a tu negocio',price:'Tu precio de venta'}[kind],19,true);
+ const heading=result.querySelector('h2');if(heading)text(heading.textContent,11);
+ if(kind==='arca'){const details=result.querySelector('#resultReason');if(details)text(details.textContent,9);}
+ const cards=[...result.querySelectorAll('.kpi')];for(let i=0;i<cards.length;i+=2){room(30);cards.slice(i,i+2).forEach((k,j)=>{const x=14+j*93;pdf.setFillColor(245,242,233);pdf.roundedRect(x,y,89,25,3,3,'F');pdf.setFontSize(9);pdf.setFont('helvetica','normal');pdf.setTextColor(91,97,84);pdf.text(clean(k.querySelector('span')?.textContent),x+5,y+7,{maxWidth:79});pdf.setFont('helvetica','bold');pdf.setFontSize(15);pdf.setTextColor(25,35,27);pdf.text(clean(k.querySelector('strong')?.textContent),x+5,y+18,{maxWidth:79});});y+=30;}
+ const notices=[...result.querySelectorAll('.notice')].filter(n=>!n.closest('.hidden'));notices.forEach(n=>text(n.textContent,9));
+ const table=result.querySelector('table');if(table){text(kind==='arca'?'Calendario de cuotas':'Compará las opciones',12,true);const heads=[...table.querySelectorAll('thead th')].map(h=>clean(h.textContent));const widths=kind==='arca'?(heads.length===7?[10,24,27,24,27,36,34]:[15,28,35,29,40,35]):heads.map(()=>W/heads.length);
+ const drawRow=(cells,head=false,index=0)=>{pdf.setFont('helvetica',head?'bold':'normal');pdf.setFontSize(head?7.5:8);const wrapped=cells.map((c,i)=>pdf.splitTextToSize(clean(c),widths[i]-5));const height=Math.max(7,...wrapped.map(a=>a.length*3.5+4));if(y+height>273){pdf.addPage();header();if(!head)drawRow(heads,true);}pdf.setFillColor(...(head?[30,39,31]:index%2?[247,245,239]:[255,255,255]));pdf.rect(14,y,W,height,'F');pdf.setTextColor(...(head?[255,255,255]:[35,42,33]));let x=14;wrapped.forEach((a,i)=>{pdf.text(a,x+2.5,y+5);x+=widths[i];});pdf.setDrawColor(225,225,215);pdf.line(14,y+height,196,y+height);y+=height;};drawRow(heads,true);[...table.querySelectorAll('tbody tr')].forEach((row,i)=>drawRow([...row.cells].map(c=>c.textContent),false,i));y+=8;}
+ text(kind==='arca'?'Simulación orientativa. Confirmá las condiciones en Mis Facilidades. Fechas nominales 16/26. Mora estimada para 10 días: cuota × tasa mensual / 30 × 10. Feriados, inhábiles y cambios de tasa pueden modificar el importe real, que confirma ARCA.':'Estimación basada en los datos que cargaste. No reemplaza una revisión contable ni incluye conceptos que no hayas ingresado.',8);
+ const pages=pdf.getNumberOfPages();for(let i=1;i<=pages;i++){pdf.setPage(i);pdf.setDrawColor(200,170,99);pdf.line(14,280,196,280);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(90,95,83);pdf.text('JAT Estudio Contable | +54 263 451 2677 | jatestudio.com',14,286);pdf.text(i+' / '+pages,196,286,{align:'right'});}
+ return pdf;
+};
+document.addEventListener('DOMContentLoaded',()=>{window.exportPDF=(id,name)=>{try{window.buildJatPDF(id).save(name);}catch(e){alert(e.message||'No se pudo generar el PDF.');}};});
