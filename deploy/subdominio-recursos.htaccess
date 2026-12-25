@@ -1,0 +1,8 @@
+# JAT Recursos gratuitos: activar la version completa, conservando la anterior.
+RewriteEngine On
+RewriteRule ^revision-arca/?$ revision-mora/revision-arca/index.html [L]
+RewriteRule ^(?:github-recursos|\.well-known)(?:/|$) - [L]
+RewriteRule ^$ github-recursos/index.html [L]
+RewriteRule ^(arca|rentabilidad|precios|descargar-reel|revision-arca)/?$ github-recursos/$1/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/github-recursos/$1 -f
+RewriteRule ^(.+)$ github-recursos/$1 [L]

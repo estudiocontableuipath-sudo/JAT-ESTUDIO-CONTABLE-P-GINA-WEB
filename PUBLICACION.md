@@ -11,7 +11,11 @@ La raíz contiene la página principal. `recursos-gratuitos/` contiene el sitio 
 
 Hostinger tiene conectada la rama `main` de este repositorio a la página principal, con implementación automática. Cada actualización de producción debe guardarse en GitHub, publicarse en el dominio que corresponda y verificarse en línea. Guardar un archivo local no crea por sí solo un commit ni una publicación.
 
-Los recursos funcionan como sitio independiente: su carpeta puede publicarse como raíz del subdominio. Las rutas y el acceso desde la página principal conservan ese subdominio como dirección pública.
+El subdominio sirve los archivos de `recursos-gratuitos/` mediante el enlace de servidor `github-recursos`, apuntado a la carpeta publicada de la web principal. El archivo `.htaccess` de la raíz del subdominio dirige las rutas públicas a ese enlace. Su copia versionada está en `deploy/subdominio-recursos.htaccess`.
+
+Por eso un push a `main` actualiza automáticamente la web principal y las herramientas: ambos accesos usan la misma versión desplegada desde GitHub. No hace falta mantener una segunda copia manual de los recursos. La carpeta anterior `revision-mora` y `.htaccess.antes-github` se conservaron como respaldo en Hostinger.
+
+La comprobación debe hacerse después de que Hostinger termine la implementación. `recursos-gratuitos/VERSION.txt` permite verificar el vínculo en el subdominio. Los archivos guardados solamente en la PC requieren commit y push para publicarse.
 
 ## Videos
 
